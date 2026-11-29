@@ -1442,10 +1442,23 @@ function uriFieldsFromRequest(start){
  if(!m)return null;
  return {method:m[1],uri:m[2],version:'SIP/2.0'};
 }
+/* Cache semantic header decomposition by header name and original value.
+   Parsed fields are immutable: comparison options (mask/ignore/order) are applied
+   later and must never alter the cached parse result. */
+const HEADER_PARSE_CACHE2=new Map();
+function cachedHeaderFields2(k,v){
+ const raw=String(v??'').trim(),key=JSON.stringify([k,raw]);
+ let fields=HEADER_PARSE_CACHE2.get(key);
+ if(fields){HEADER_PARSE_CACHE2.delete(key);HEADER_PARSE_CACHE2.set(key,fields);return fields}
+ fields=Object.freeze(parseHeader2(k,raw).map(field=>Object.freeze({...field})));
+ if(HEADER_PARSE_CACHE2.size>=20000)HEADER_PARSE_CACHE2.delete(HEADER_PARSE_CACHE2.keys().next().value);
+ HEADER_PARSE_CACHE2.set(key,fields);
+ return fields;
+}
 function normalizedFields(fields,ignoreOrder){const m=fieldMap(fields);const arr=[...m.values()];if(ignoreOrder)arr.sort((a,b)=>a.key.localeCompare(b.key));return arr}
 function compareStructured(k,a,b,o){
  const ignoreOrder = o.norm && !ORDERED2.has(k);
- const A=normalizedFields(parseHeader2(k,a),ignoreOrder),B=normalizedFields(parseHeader2(k,b),ignoreOrder);
+ const A=normalizedFields(cachedHeaderFields2(k,a),ignoreOrder),B=normalizedFields(cachedHeaderFields2(k,b),ignoreOrder);
  const am=fieldMap(A),bm=fieldMap(B),keys=[];
  for(const x of am.keys())if(!keys.includes(x))keys.push(x);for(const x of bm.keys())if(!keys.includes(x))keys.push(x);
  const rows=[];
@@ -1460,8 +1473,8 @@ function compareStructured(k,a,b,o){
  return{rows,changed:rows.filter(x=>['chg','L','R'].includes(x.st)).length,ignored:rows.filter(x=>x.st==='ignored').length};
 }
 
-function signature2(k,v,o){const fs=parseHeader2(k,v);return fs.filter(x=>!(o.mask&&x.ignored)).map(x=>x.key+'='+valNorm(x.value)).join('|')}
-function valueSimilarity2(k,a,b,o){const A=parseHeader2(k,a).filter(x=>!(o.mask&&x.ignored)).map(x=>x.key),B=parseHeader2(k,b).filter(x=>!(o.mask&&x.ignored)).map(x=>x.key),bs=new Set(B);let hit=A.filter(x=>bs.has(x)).length;return hit/Math.max(A.length,B.length,1)}
+function signature2(k,v,o){const fs=cachedHeaderFields2(k,v);return fs.filter(x=>!(o.mask&&x.ignored)).map(x=>x.key+'='+valNorm(x.value)).join('|')}
+function valueSimilarity2(k,a,b,o){const A=cachedHeaderFields2(k,a).filter(x=>!(o.mask&&x.ignored)).map(x=>x.key),B=cachedHeaderFields2(k,b).filter(x=>!(o.mask&&x.ignored)).map(x=>x.key),bs=new Set(B);let hit=A.filter(x=>bs.has(x)).length;return hit/Math.max(A.length,B.length,1)}
 function alignValues2(L,R,k,o){
  const positional=!o.norm||ORDERED2.has(k);
  if(positional){
