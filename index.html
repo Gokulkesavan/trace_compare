@@ -227,6 +227,18 @@ details.m > pre{margin:0;padding:16px 18px;font:12.5px/1.65 var(--font-mono);bac
 .bd{background:var(--chg-bg);color:var(--chg-fg);border:1px solid var(--chg-border)}
 .ok{background:var(--add-bg);color:var(--add-fg);border:1px solid var(--add-border)}
 .only{background:var(--del-bg);color:var(--del-fg);border:1px solid var(--del-border)}
+.delta-wrap{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.delta-metric{display:inline-flex;align-items:center;gap:5px;padding:3px 6px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);font:10.5px/1.35 var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.delta-label{font:700 10px/1.3 var(--font-sans);color:var(--text-2);letter-spacing:.02em}
+.delta-left{color:var(--time-left-fg);background:var(--time-left-bg);border:1px solid var(--time-left-border);border-radius:4px;padding:2px 4px}
+.delta-right{color:var(--time-right-fg);background:var(--time-right-bg);border:1px solid var(--time-right-border);border-radius:4px;padding:2px 4px}
+.delta-diff{border-radius:4px;padding:2px 4px;font-weight:700}
+.delta-diff-slower{color:var(--chg-fg);background:var(--chg-bg);border:1px solid var(--chg-border)}
+.delta-diff-faster{color:var(--add-fg);background:var(--add-bg);border:1px solid var(--add-border)}
+.delta-diff-even{color:var(--ign-fg);background:var(--ign-bg);border:1px solid var(--border)}
+.retrans-badge,.retrans-original{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font:700 10px/1.35 var(--font-sans);letter-spacing:.035em;white-space:nowrap}
+.retrans-badge{background:var(--chg-bg);color:var(--chg-fg);border:1px solid var(--chg-border)}
+.retrans-original{background:var(--ign-bg);color:var(--ign-fg);border:1px solid var(--border)}
 .inline-diff{border-top:1px solid var(--border);background:var(--surface)}
 .inline-diff-row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--border);font:12.5px/1.6 var(--font-mono);transition:background .1s}
 .inline-diff-row:last-child{border-bottom:none}
@@ -252,48 +264,6 @@ details.m > pre{margin:0;padding:16px 18px;font:12.5px/1.65 var(--font-mono);bac
   .inline-rfc{display:inline;margin-top:0}
   .inline-side.left{border-right:none;border-bottom:1px dashed var(--border)}
 }
-.timing-wrap{margin:16px 0 20px}
-.timing-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
-.timing-disclosure-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 17px;background:var(--surface);transition:background .12s}
-.timing-disclosure-summary::-webkit-details-marker{display:none}
-.timing-disclosure-summary:hover{background:var(--surface-2)}
-.timing-disclosure-summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.timing-disclosure-summary::after{content:"";width:9px;height:9px;flex:0 0 9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin:0 5px 5px 8px;transition:transform .18s}
-.timing-panel[open]>.timing-disclosure-summary{border-bottom:1px solid var(--border)}
-.timing-panel[open]>.timing-disclosure-summary::after{transform:rotate(225deg);margin-bottom:-5px}
-.timing-disclosure-label{font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:auto}
-.timing-content{background:var(--surface)}
-.timing-head{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;padding:12px 17px;border-bottom:1px solid var(--border)}
-.timing-title{font-size:14px;font-weight:700;color:var(--text)}
-.timing-help{font-size:12px;color:var(--text-2);margin-top:4px;max-width:850px}
-.timing-ref-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
-.timing-ref-control select{min-width:260px;max-width:min(560px,70vw)}
-.timing-key{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface-2)}
-.timing-key span{font-size:11px;color:var(--text-2)}
-.timing-table-wrap{max-height:460px;overflow:auto}
-.timing-table{width:100%;min-width:850px;border-collapse:separate;border-spacing:0;font-size:12px}
-.timing-table th{position:sticky;top:0;z-index:2;background:var(--surface-2);color:var(--text-2);font-size:10.5px;letter-spacing:.055em;text-transform:uppercase;font-weight:700;padding:9px 10px;border-bottom:1px solid var(--border);text-align:center;white-space:nowrap}
-.timing-table thead tr:first-child th{top:0}
-.timing-table thead tr:nth-child(2) th{top:33px}
-.timing-table th:first-child,.timing-table td:first-child{text-align:left;min-width:230px}
-.timing-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;white-space:nowrap;vertical-align:middle}
-.timing-table tbody tr:hover td{background:var(--surface-2)}
-.timing-table tbody tr.reference-row td{background:var(--accent-soft)}
-.timing-table tbody tr.reference-row td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
-.timing-message{display:flex;align-items:center;gap:7px;white-space:normal}
-.timing-message strong{font-size:11.5px;color:var(--text)}
-.timing-message small{font:10.5px var(--font-mono);color:var(--text-3)}
-.timing-ref-badge{display:inline-flex;align-items:center;padding:2px 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;letter-spacing:.04em}
-.timing-value{display:inline-flex;justify-content:center;min-width:86px;padding:4px 7px;border:1px solid transparent;border-radius:6px;font:600 11.5px var(--font-mono);font-variant-numeric:tabular-nums}
-.timing-left{background:var(--time-left-bg);color:var(--time-left-fg);border-color:var(--time-left-border)}
-.timing-right{background:var(--time-right-bg);color:var(--time-right-fg);border-color:var(--time-right-border)}
-.timing-gap{display:inline-flex;justify-content:center;min-width:92px;padding:4px 7px;border-radius:6px;font:700 11.5px var(--font-mono);font-variant-numeric:tabular-nums}
-.timing-gap-slower{background:var(--chg-bg);color:var(--chg-fg);border:1px solid var(--chg-border)}
-.timing-gap-faster{background:var(--add-bg);color:var(--add-fg);border:1px solid var(--add-border)}
-.timing-gap-even{background:var(--ign-bg);color:var(--ign-fg);border:1px solid var(--border)}
-.timing-na{color:var(--text-3);font-size:11px}
-.timing-foot{padding:9px 14px;font-size:11px;color:var(--text-3);background:var(--surface-2)}
-@media(max-width:700px){.timing-head{display:block}.timing-ref-control{margin-top:10px}.timing-ref-control select{min-width:0;width:100%;max-width:100%}.timing-table-wrap{max-height:380px}}
 .empty-state{text-align:center;padding:60px 20px;color:var(--text-3)}
 .empty-state-icon{width:44px;height:44px;margin:0 auto 14px;display:grid;place-items:center;border-radius:12px;background:var(--surface-2);color:var(--text-3)}
 .empty-state-icon svg{width:22px;height:22px}
@@ -426,7 +396,6 @@ table{border-collapse:collapse;width:100%}
     <div id="sum" class="mu">Load a capture or text on both sides to compare.</div>
   </section>
 
-  <section id="timing" class="timing-wrap" aria-live="polite"></section>
   <section id="validation" class="validation-wrap" aria-live="polite"></section>
 
   <div id="out"></div>
@@ -1743,14 +1712,17 @@ function compareMessage2(a,b,o){
 
 /* ---------- UI ---------- */
 const S={};
-let timingReference=null;
-let lastAlignedPairs=[];
-let timingPanelOpen=false;
 const legPort=()=>{const e=document.getElementById('legport');return !!(e&&e.checked)};
 /* Leg = unordered endpoint pair, so A->B requests and B->A responses land in the same leg. */
 function legKey(m){if(!m.src||!m.dst)return '(no endpoint info)';const h=x=>legPort()?x:x.slice(0,x.lastIndexOf(':')),a=h(m.src),b=h(m.dst);return a<b?a+' | '+b:b+' | '+a}
 const view=s=>S[s].all.filter(m=>(!S[s].call||m.callId===S[s].call)&&(!S[s].leg||legKey(m)===S[s].leg)&&!(m.dup&&rtOn()));const tm=m=>m.ts?new Date(m.ts*1000).toISOString().slice(11,23):'';const msgRef=m=>m?(Number.isInteger(m.frame)?'F'+m.frame:'M'+m.messageNo):'—';
-function info(s){const x=S[s],v=view(s),u=v.filter(m=>m.proto==='UDP').length,t=v.filter(m=>m.proto==='TCP').length;$('i'+s).textContent=v.length+' SIP messages'+(u+t?' (UDP '+u+', TCP '+t+')':'')+(x.tls?'. '+x.tls+' TLS packets found: encrypted SIP cannot be decoded.':'')+(rtOn()&&x.all.some(m=>m.dup)?'. '+x.all.filter(m=>m.dup).length+' retransmission(s) collapsed.':'')+(x.all.length?'':'. No SIP found.')}
+function info(s){
+ const x=S[s],v=view(s),u=v.filter(m=>m.proto==='UDP').length,t=v.filter(m=>m.proto==='TCP').length,repeats=x.all.filter(m=>m.dup).length;
+ $('i'+s).textContent=v.length+' SIP messages'+(u+t?' (UDP '+u+', TCP '+t+')':'')+
+  (x.tls?'. '+x.tls+' TLS packets found: encrypted SIP cannot be decoded.':'')+
+  (repeats?'. '+repeats+' exact repeat(s) identified'+(rtOn()?' and collapsed.':'.'):'')+
+  (x.all.length?'':'. No SIP found.');
+}
 function rtKey(m){
  const via=(m.hs.find(x=>x.k==='via')||{v:''}).v;
  const br=(via.match(/branch\s*=\s*([^;,\s]+)/i)||[])[1]||'';
@@ -1764,13 +1736,36 @@ function rtKey(m){
  const payload=String(m.raw||'').replace(/\r\n/g,'\n').trim();
  return JSON.stringify([m.callId,rs?'R'+rs[1]:'Q'+(m.start.split(/\s+/)[0]||''),cs,br,to,(m.hs.find(x=>x.k==='rseq')||{v:''}).v.trim(),legKey(m),payload]);
 }
-function markRetx(all){const seen=new Set();for(const m of all){m.rk=rtKey(m);m.dup=false;if(!m.rk)continue;if(seen.has(m.rk))m.dup=true;else seen.add(m.rk)}}
+function markRetx(all){
+ const seen=new Map();
+ for(const m of all){
+  m.rk=rtKey(m);m.dup=false;m.retx=null;
+  if(!m.rk)continue;
+  const record=seen.get(m.rk);
+  if(!record){
+   seen.set(m.rk,{first:m,count:1});
+   continue;
+  }
+  record.count++;
+  m.dup=true;
+  m.retx={kind:'repeat',occurrence:record.count,first:record.first};
+  record.first.retx={kind:'original',count:record.count};
+ }
+}
+function retransmissionBadge(m){
+ if(!m||!m.retx)return '';
+ if(m.retx.kind==='repeat'){
+  const first=msgRef(m.retx.first);
+  return '<span class="retrans-badge" title="Exact SIP content and transaction identifiers match the first observed copy '+E(first)+'. Likely SIP retransmission; mirrored duplicate capture is also possible.">RETX #'+m.retx.occurrence+'</span>';
+ }
+ return '<span class="retrans-original" title="First observed copy; identical SIP content and transaction identifiers were seen '+m.retx.count+' times in this trace.">ORIGINAL ×'+m.retx.count+'</span>';
+}
 const rtOn=()=>{const e=document.getElementById('rt');return !e||e.checked};
 function buildLegs(s){const x=S[s],g=new Map(),h=a=>legPort()||!a?a:a.slice(0,a.lastIndexOf(':'));
  x.all.filter(m=>!x.call||m.callId===x.call).forEach(m=>{const k=legKey(m),e=g.get(k)||g.set(k,{n:0,lbl:m.src&&m.dst?h(m.src)+' \u2192 '+h(m.dst):k}).get(k);e.n++});
  if(x.leg&&!g.has(x.leg))x.leg='';
  $('g'+s).innerHTML='<option value="">All legs ('+g.size+')</option>'+[...g].map(([k,e])=>'<option value="'+E(k)+'"'+(k===x.leg?' selected':'')+'>'+E(e.lbl)+' ('+e.n+' msgs)</option>').join('');$('g'+s).disabled=g.size<2&&!x.leg}
-function setSide(s,raws,name,tls){timingReference=null;lastAlignedPairs=[];const all0=raws.map((r,i)=>parseMsg(r.raw,{...r,messageNo:i+1}));markRetx(all0);S[s]={name,all:all0,call:'',leg:'',tls};const cs=new Map();S[s].all.forEach(m=>cs.set(m.callId,(cs.get(m.callId)||0)+1));$('n'+s).textContent=name;$('c'+s).innerHTML='<option value="">All calls ('+cs.size+')</option>'+[...cs].map(([k,n])=>'<option value="'+E(k)+'">'+E(k.slice(0,48))+' ('+n+' msgs)</option>').join('');buildLegs(s);info(s);run3()}
+function setSide(s,raws,name,tls){const all0=raws.map((r,i)=>parseMsg(r.raw,{...r,messageNo:i+1}));markRetx(all0);S[s]={name,all:all0,call:'',leg:'',tls};const cs=new Map();S[s].all.forEach(m=>cs.set(m.callId,(cs.get(m.callId)||0)+1));$('n'+s).textContent=name;$('c'+s).innerHTML='<option value="">All calls ('+cs.size+')</option>'+[...cs].map(([k,n])=>'<option value="'+E(k)+'">'+E(k.slice(0,48))+' ('+n+' msgs)</option>').join('');buildLegs(s);info(s);run3()}
 async function onFile(s,f){try{const b=await f.arrayBuffer(),m=b.byteLength>3?new DataView(b).getUint32(0):0;if([0x0a0d0d0a,0xa1b2c3d4,0xd4c3b2a1,0xa1b23c4d,0x4d3cb2a1].includes(m)){const st=extract(readCap(b));setSide(s,st.msgs,f.name,st.tls)}else setSide(s,textMsgs(new TextDecoder().decode(b)),f.name,0)}catch(e){$('i'+s).textContent='Could not read file: '+e.message}}
 function changedKeys(sec){return new Set(sec.fields.filter(f=>!f.informational&&['chg','L','R'].includes(f.st)).map(f=>f.key))}
 function mark2(text,focus){return focus?'<span class="focus-value">'+$q(text)+'</span>':$q(text)}
@@ -2054,87 +2049,73 @@ function renderSequenceValidation(){
  root.innerHTML='<div class="sv-panel"><div class="sv-heading"><div><h2>Protocol Sequence Validation</h2><p>Stateful checks across each selected trace: CSeq progression and request/response correlation, 100rel/RSeq/RAck references, and SDP origin session-version consistency. Results are recomputed from trace order when the selection changes.</p></div><span class="sv-local">Browser memory only</span></div><div class="sv-grid">'+loaded.map(renderValidationSide).join('')+'</div><div class="sv-foot">A violation means the observed messages contradict an implemented check. “Inconclusive” means the related request or response was not available in this selected capture; missing packets are not automatically treated as protocol errors. This is a focused validator, not a full SIP conformance suite.</div></div>';
 }
 
-function timingForMessages(messages,referenceMessage){
- const refTs=referenceMessage&&Number.isFinite(referenceMessage.ts)?referenceMessage.ts:null;
- const out=new Map();let previous=null;
- for(const m of messages){
-  const valid=Number.isFinite(m.ts),prevValid=previous&&Number.isFinite(previous.ts);
-  out.set(m,{
-   previous:valid&&prevValid?m.ts-previous.ts:null,
-   reference:valid&&refTs!==null?m.ts-refTs:null
+function messageTiming(messages){
+ const out=new Map(),first=messages.length?messages[0]:null;
+ for(let i=0;i<messages.length;i++){
+  const current=messages[i],previous=i>0?messages[i-1]:null;
+  const valid=Number.isFinite(current.ts);
+  out.set(current,{
+   previous:valid&&previous&&Number.isFinite(previous.ts)?current.ts-previous.ts:null,
+   first:valid&&first&&Number.isFinite(first.ts)?current.ts-first.ts:null
   });
-  previous=m;
  }
  return out;
 }
-function timingText(seconds,signed=false){
- if(!Number.isFinite(seconds))return '<span class="timing-na">—</span>';
- const ms=seconds*1000,sign=signed&&ms>0?'+':'';
- return sign+ms.toFixed(3)+' ms';
+function deltaText(seconds,signed=false){
+ if(!Number.isFinite(seconds))return '—';
+ const ms=seconds*1000;
+ return (signed&&ms>0?'+':'')+ms.toFixed(3)+' ms';
 }
-function timingValue(seconds,side){
- return Number.isFinite(seconds)
-  ?'<span class="timing-value timing-'+side+'">'+timingText(seconds)+'</span>'
-  :'<span class="timing-na">—</span>';
+function deltaDifference(left,right){
+ if(!Number.isFinite(left)||!Number.isFinite(right))return '<span class="delta-diff delta-diff-even">R−L —</span>';
+ const difference=right-left,epsilon=0.0000005;
+ const cls=Math.abs(difference)<=epsilon?'even':difference>0?'slower':'faster';
+ return '<span class="delta-diff delta-diff-'+cls+'" title="Right minus Left">'+
+  'R−L '+deltaText(difference,true)+'</span>';
 }
-function timingGap(left,right){
- if(!Number.isFinite(left)||!Number.isFinite(right))return '<span class="timing-na">—</span>';
- const gap=right-left,epsilon=0.0000005;
- const cls=Math.abs(gap)<=epsilon?'even':gap>0?'slower':'faster';
- const label=Math.abs(gap)<=epsilon?'Matched':gap>0?'Right slower':'Right faster';
- return '<span class="timing-gap timing-gap-'+cls+'" title="'+label+' (Right − Left)">'+timingText(gap,true)+'</span>';
+function deltaMetric(label,left,right){
+ if(!Number.isFinite(left)&&!Number.isFinite(right))return '';
+ return '<span class="delta-metric"><span class="delta-label">'+label+'</span>'+
+  '<span class="delta-left">L '+deltaText(left)+'</span>'+
+  '<span class="delta-right">R '+deltaText(right)+'</span>'+
+  deltaDifference(left,right)+'</span>';
 }
-function renderTimingPanel(pairs,leftMessages,rightMessages){
- const root=$('timing');
- if(!root)return;
- if(!pairs.length){root.innerHTML='';return}
- let refIndex=pairs.findIndex(([a,b])=>timingReference&&a===timingReference.left&&b===timingReference.right);
- if(refIndex<0){refIndex=0;timingReference={left:pairs[0][0],right:pairs[0][1]}}
- const refPair=pairs[refIndex],leftTimes=timingForMessages(leftMessages,refPair[0]),rightTimes=timingForMessages(rightMessages,refPair[1]);
- const optionLabel=([a,b],i)=>'Slot '+(i+1)+' · '+(a?'L '+msgRef(a)+' '+a.label:'L —')+' / '+(b?'R '+msgRef(b)+' '+b.label:'R —');
- const options=pairs.map((pair,i)=>'<option value="'+i+'"'+(i===refIndex?' selected':'')+'>'+E(optionLabel(pair,i))+'</option>').join('');
- const rows=pairs.map(([a,b],i)=>{
-  const lt=a?leftTimes.get(a):null,rt=b?rightTimes.get(b):null;
-  const label=(a?'<small>'+E(msgRef(a))+'</small>':'<small>—</small>')+(b?'<small>'+E(msgRef(b))+'</small>':'');
-  const name=E((a||b).label);
-  return '<tr class="'+(i===refIndex?'reference-row':'')+'"><td><div class="timing-message"><div><strong>'+name+'</strong><div>'+label+'</div></div>'+(i===refIndex?'<span class="timing-ref-badge">REFERENCE</span>':'')+'</div></td>'+
-   '<td>'+timingValue(lt?lt.previous:null,'left')+'</td><td>'+timingValue(rt?rt.previous:null,'right')+'</td><td>'+timingGap(lt?lt.previous:null,rt?rt.previous:null)+'</td>'+
-   '<td>'+timingValue(lt?lt.reference:null,'left')+'</td><td>'+timingValue(rt?rt.reference:null,'right')+'</td><td>'+timingGap(lt?lt.reference:null,rt?rt.reference:null)+'</td></tr>';
- }).join('');
- root.innerHTML='<details class="timing-panel"'+(timingPanelOpen?' open':'')+'><summary class="timing-disclosure-summary"><div><div class="timing-title">Timing analysis</div><div class="timing-help">Optional timing view · consecutive deltas and elapsed time from a selectable reference message</div></div><span class="timing-disclosure-label">Show timing</span></summary><div class="timing-content"><div class="timing-head"><label class="timing-ref-control">Reference message<select id="timingRef">'+options+'</select></label></div>'+
-  '<div class="timing-key"><span><span class="timing-value timing-left">Left</span> Left capture</span><span><span class="timing-value timing-right">Right</span> Right capture</span><span><span class="timing-gap timing-gap-slower">+ R−L</span> Right took longer</span><span><span class="timing-gap timing-gap-faster">− R−L</span> Right was faster</span></div>'+
-  '<div class="timing-table-wrap"><table class="timing-table"><thead><tr><th rowspan="2">SIP message</th><th colspan="3">Consecutive message delta</th><th colspan="3">Elapsed from reference</th></tr><tr><th>Left</th><th>Right</th><th>R − L</th><th>Left</th><th>Right</th><th>R − L</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-  '<div class="timing-foot">Positive R − L means the right trace took longer; negative means it was faster. “—” means the timestamp or reference is unavailable. Text-only SIP input has no capture timestamps.</div></div></details>';
- const disclosure=root.querySelector('.timing-panel');
- disclosure.addEventListener('toggle',()=>{timingPanelOpen=disclosure.open});
- $('timingRef').onchange=e=>{
-  const index=Number(e.target.value),pair=lastAlignedPairs[index];
-  if(pair)timingReference={left:pair[0],right:pair[1]};
-  timingPanelOpen=true;
-  run3();
- };
+function messageTimingHeader(a,b,leftTiming,rightTiming){
+ const l=a?leftTiming.get(a):null,r=b?rightTiming.get(b):null;
+ const previous=deltaMetric('Δprev',l?l.previous:null,r?r.previous:null);
+ const first=deltaMetric('Δfirst',l?l.first:null,r?r.first:null);
+ if(!previous&&!first)return '';
+ return '<span class="delta-wrap" title="Δprev: time since the previous visible SIP message in each trace. Δfirst: time since the first visible SIP message in each trace.">'+previous+first+'</span>';
+}
+function retransmissionHeader(a,b){
+ return retransmissionBadge(a)+retransmissionBadge(b);
 }
 function run3(){
  renderSequenceValidation();
- if(!S.L||!S.R){$('out').innerHTML='';$('timing').innerHTML='';return}
+ if(!S.L||!S.R){$('out').innerHTML='';return}
  info('L');info('R');
  const o={ignp:new Set($('ignp').value.toLowerCase().split(/[ ,\s]+/).filter(Boolean)),mask:$('mask').checked,norm:$('norm').checked,focus:$('focus').checked,only:$('only').checked,ign:new Set($('ign').value.toLowerCase().split(/[ ,\s]+/).filter(Boolean).map(x=>C[x]||x))};
- const leftMessages=view('L'),rightMessages=view('R'),pr=alignMessages(leftMessages,rightMessages);
- lastAlignedPairs=pr;
- renderTimingPanel(pr,leftMessages,rightMessages);
+ const leftMessages=view('L'),rightMessages=view('R'),leftTiming=messageTiming(leftMessages),rightTiming=messageTiming(rightMessages);
+ const pr=alignMessages(leftMessages,rightMessages);
  let same=0,diff=0,l=0,r=0,h='';
  pr.forEach(([a,b],i)=>{
   if(!a||!b){
    const m=a||b,lbl=a?'LEFT':'RIGHT';a?l++:r++;
-   h+='<details class="m" open><summary><b>'+E(msgRef(m))+'</b> '+E(m.label)+'<span class="only">ONLY '+lbl+'</span><span class="mu">'+tm(m)+'</span></summary><pre>'+E(m.raw)+'</pre></details>';
+   h+='<details class="m" open><summary><b>'+E(msgRef(m))+'</b> '+E(m.label)+
+    '<span class="only">ONLY '+lbl+'</span>'+retransmissionHeader(a,b)+
+    messageTimingHeader(a,b,leftTiming,rightTiming)+
+    '<span class="mu">'+tm(m)+'</span></summary><pre>'+E(m.raw)+'</pre></details>';
    return;
   }
   const sc=compareMessage2(a,b,o),n=sc.reduce((t,x)=>t+x.changed,0);
   n?diff++:same++;
   const secsHtml=sc.map(sec=>renderSection3(sec,o)).join('');
-  h+='<details class="m"'+(n?' open':'')+'><summary><b>L '+E(msgRef(a))+' / R '+E(msgRef(b))+'</b> '+E(a.label)+' vs '+E(b.label)+(n?'<span class="bd">'+n+' focused difference'+(n>1?'s':'')+'</span>':'<span class="ok">IDENTICAL</span>')+'<span class="mu">'+tm(a)+' | '+tm(b)+'</span></summary><div class="inline-diff">'+secsHtml+'</div></details>';
+  h+='<details class="m"'+(n?' open':'')+'><summary><b>L '+E(msgRef(a))+' / R '+E(msgRef(b))+'</b> '+E(a.label)+' vs '+E(b.label)+
+   (n?'<span class="bd">'+n+' focused difference'+(n>1?'s':'')+'</span>':'<span class="ok">IDENTICAL</span>')+
+   retransmissionHeader(a,b)+messageTimingHeader(a,b,leftTiming,rightTiming)+
+   '<span class="mu">'+tm(a)+' | '+tm(b)+'</span></summary><div class="inline-diff">'+secsHtml+'</div></details>';
  });
- $('sum').innerHTML=pr.length+' message slots: <b>'+same+'</b> identical, <b>'+diff+'</b> with focused differences, <b>'+l+'</b> only left, <b>'+r+'</b> only right.';
+ $('sum').innerHTML=pr.length+' message slots: <b>'+same+'</b> identical, <b>'+diff+'</b> with focused differences, <b>'+l+'</b> only left, <b>'+r+'</b> only right+'.';
  $('out').innerHTML=h;
 }
 function save(s){const t=view(s).map(m=>m.raw.replace(/\r\n/g,'\n').trim()).join('\n\n')+'\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=S[s].name.replace(/\.[^.]+$/,'')+'.sip.txt';a.click()}
