@@ -350,10 +350,6 @@ table{border-collapse:collapse;width:100%}
       <input type="checkbox" id="only">
       <span>Only changed</span>
     </label>
-    <label class="switch" title="Collapse only identical SIP messages with the same transaction identifiers; changed headers or bodies stay visible">
-      <input type="checkbox" id="rt">
-      <span>Collapse retransmissions</span>
-    </label>
     <label class="switch" title="Off: a leg is the IP pair (A and B) regardless of ports. On: a leg is the exact IP:port pair, so each TCP connection / port pair becomes its own leg">
       <input type="checkbox" id="legport">
       <span>Legs by IP:port</span>
@@ -1715,12 +1711,12 @@ const S={};
 const legPort=()=>{const e=document.getElementById('legport');return !!(e&&e.checked)};
 /* Leg = unordered endpoint pair, so A->B requests and B->A responses land in the same leg. */
 function legKey(m){if(!m.src||!m.dst)return '(no endpoint info)';const h=x=>legPort()?x:x.slice(0,x.lastIndexOf(':')),a=h(m.src),b=h(m.dst);return a<b?a+' | '+b:b+' | '+a}
-const view=s=>S[s].all.filter(m=>(!S[s].call||m.callId===S[s].call)&&(!S[s].leg||legKey(m)===S[s].leg)&&!(m.dup&&rtOn()));const tm=m=>m.ts?new Date(m.ts*1000).toISOString().slice(11,23):'';const msgRef=m=>m?(Number.isInteger(m.frame)?'F'+m.frame:'M'+m.messageNo):'—';
+const view=s=>S[s].all.filter(m=>(!S[s].call||m.callId===S[s].call)&&(!S[s].leg||legKey(m)===S[s].leg));const tm=m=>m.ts?new Date(m.ts*1000).toISOString().slice(11,23):'';const msgRef=m=>m?(Number.isInteger(m.frame)?'F'+m.frame:'M'+m.messageNo):'—';
 function info(s){
- const x=S[s],v=view(s),u=v.filter(m=>m.proto==='UDP').length,t=v.filter(m=>m.proto==='TCP').length,repeats=x.all.filter(m=>m.dup).length;
+ const x=S[s],v=view(s),u=v.filter(m=>m.proto==='UDP').length,t=v.filter(m=>m.proto==='TCP').length,repeats=v.filter(m=>m.dup).length;
  $('i'+s).textContent=v.length+' SIP messages'+(u+t?' (UDP '+u+', TCP '+t+')':'')+
   (x.tls?'. '+x.tls+' TLS packets found: encrypted SIP cannot be decoded.':'')+
-  (repeats?'. '+repeats+' exact repeat(s) identified'+(rtOn()?' and collapsed.':'.'):'')+
+  (repeats?'. '+repeats+' exact repeated SIP message(s) identified; all copies remain visible.':'')+
   (x.all.length?'':'. No SIP found.');
 }
 function rtKey(m){
@@ -1760,7 +1756,6 @@ function retransmissionBadge(m){
  }
  return '<span class="retrans-original" title="First observed copy; identical SIP content and transaction identifiers were seen '+m.retx.count+' times in this trace.">ORIGINAL ×'+m.retx.count+'</span>';
 }
-const rtOn=()=>{const e=document.getElementById('rt');return !e||e.checked};
 function buildLegs(s){const x=S[s],g=new Map(),h=a=>legPort()||!a?a:a.slice(0,a.lastIndexOf(':'));
  x.all.filter(m=>!x.call||m.callId===x.call).forEach(m=>{const k=legKey(m),e=g.get(k)||g.set(k,{n:0,lbl:m.src&&m.dst?h(m.src)+' \u2192 '+h(m.dst):k}).get(k);e.n++});
  if(x.leg&&!g.has(x.leg))x.leg='';
@@ -2122,6 +2117,6 @@ function save(s){const t=view(s).map(m=>m.raw.replace(/\r\n/g,'\n').trim()).join
 $('panels').innerHTML=['L','R'].map(s=>'<section class="pn"><h2>'+(s==='L'?'Left':'Right')+'</h2><label class="btn">Upload pcap, pcapng or text<input type="file" id="f'+s+'" accept=".pcap,.pcapng,.cap,.txt,.log,.sip" hidden></label> <span class="mu" id="n'+s+'">No file loaded</span><details><summary class="mu">Or paste SIP text</summary><textarea id="t'+s+'" rows="6" placeholder="Paste one or more SIP messages"></textarea><button data-p="'+s+'">Load text</button></details><div class="bar"><select id="c'+s+'"><option value="">All calls</option></select><select id="g'+s+'" title="Leg = one UAC/UAS endpoint pair inside the selected Call-ID"><option value="">All legs</option></select><button data-v="'+s+'">Save as plain text</button></div><div class="mu" id="i'+s+'"></div></section>').join('');
 for(const s of['L','R']){$('f'+s).onchange=e=>{const f=e.target.files[0];e.target.value='';f&&onFile(s,f)};$('c'+s).onchange=e=>{S[s].call=e.target.value;S[s].leg='';buildLegs(s);info(s);run3()};$('g'+s).onchange=e=>{S[s].leg=e.target.value;info(s);run3()}}
 $('legport').oninput=()=>{for(const s of['L','R'])if(S[s]){markRetx(S[s].all);buildLegs(s);info(s)}run3()};
-document.addEventListener('click',e=>{const d=e.target.dataset;if(d.p)setSide(d.p,textMsgs($('t'+d.p).value),'pasted text',0);if(d.v&&S[d.v])save(d.v)});['mask','norm','focus','only','ign','ignp','rt'].forEach(i=>$(i).oninput=run3);
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.p)setSide(d.p,textMsgs($('t'+d.p).value),'pasted text',0);if(d.v&&S[d.v])save(d.v)});['mask','norm','focus','only','ign','ignp'].forEach(i=>$(i).oninput=run3);
 initDict();
 </script></body></html>
