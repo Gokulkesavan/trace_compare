@@ -1727,8 +1727,8 @@ function rtKey(m){
  if(!br||!cs)return '';
  const rs=m.start.match(/^SIP\/2\.0\s+(\d{3})/);
  /* A transaction tuple alone is insufficient: a later 18x can reuse those
-    identifiers while carrying a new SDP or changed headers. Only collapse
-    the same SIP message content on the same observed leg. */
+    identifiers while carrying a new SDP or changed headers. Only classify
+    identical SIP message content on the same observed leg as a repeat. */
  const payload=String(m.raw||'').replace(/\r\n/g,'\n').trim();
  return JSON.stringify([m.callId,rs?'R'+rs[1]:'Q'+(m.start.split(/\s+/)[0]||''),cs,br,to,(m.hs.find(x=>x.k==='rseq')||{v:''}).v.trim(),legKey(m),payload]);
 }
