@@ -1810,7 +1810,7 @@ function seqIsCallId(value){
  const parts=String(value??'').split('@');
  return parts.length>=1&&parts.length<=2&&parts.every(seqIsToken);
 }
-function validateSipIdentifiers(msgs,add){
+function validateSipIdentifiers(msgs,add,findings){
  const requestsByTransaction=new Map(),requestsByBranch=new Map(),branchOwners=new Map(),seenTransactions=new Set();
  const key=(...parts)=>JSON.stringify(parts);
  const reverseFlow=(request,response)=>{
@@ -1934,6 +1934,9 @@ function validateSipIdentifiers(msgs,add){
     const branchMatches=(requestsByBranch.get(key(leg,topBranch))||[])
      .filter(q=>reverseFlow(q,m)&&q.num===cseq.num&&q.cseqMethod===cseq.method);
     if(branchMatches.length===1&&branchMatches[0].callId!==callId){
+     if(findings){
+      for(let k=findings.length-1;k>=0;k--)if(findings[k].message===no&&findings[k].code==='response-request-unobserved')findings.splice(k,1);
+     }
      add('error','response-call-id-mismatch','Response Call-ID does not match its request','The response has the same top Via branch and CSeq as one uniquely observed request on the reverse network flow, but its Call-ID differs.',no,branchMatches[0].no,'RFC 3261 §8.2.6.2');
     }
    }
@@ -2173,7 +2176,7 @@ function validateSipSequence(side){
    }
   }
  }
- validateSipIdentifiers(msgs,add);
+ validateSipIdentifiers(msgs,add,findings);
  return {messages:msgs.length,findings};
 }
 function renderValidationSide(side){
