@@ -1882,7 +1882,7 @@ function validateSipIdentifiers(msgs,add){
    if(!retransmission){
     seenTransactions.add(txIdentity);
     if(topBranch.startsWith('z9hG4bK')&&rec.src&&rec.dst){
-     const ownerKey=key(leg,rec.src,topBranch),owners=branchOwners.get(ownerKey)||[];
+     const ownerKey=key(rec.src,topBranch),owners=branchOwners.get(ownerKey)||[];
      let conflict=false;
      for(const previous of owners){
       const sameTransaction=previous.callId===rec.callId&&previous.num===rec.num&&
@@ -1891,12 +1891,14 @@ function validateSipIdentifiers(msgs,add){
       if(sameTransaction)continue;
       const cancelReuse=requestMethod==='CANCEL'&&cseq.method==='CANCEL'&&
        previous.requestMethod==='INVITE'&&previous.callId===callId&&previous.num===cseq.num&&
-       previous.fromTag===fromTag&&previous.toTag===toTag;
+       previous.fromTag===fromTag&&previous.toTag===toTag&&previous.requestUri===requestUri;
       if(cancelReuse)continue;
       if(requestMethod==='ACK'&&cseq.method==='ACK'&&previous.requestMethod==='INVITE'&&
        previous.callId===callId&&previous.num===cseq.num&&previous.fromTag===fromTag){
        const priorResponses=previous.responses.get(toTag)||[];
-       if(priorResponses.some(x=>x.status>=300&&x.status<700))continue;
+       const had2xx=priorResponses.some(x=>x.status>=200&&x.status<300);
+       const hadNon2xx=priorResponses.some(x=>x.status>=300&&x.status<700);
+       if(hadNon2xx&&!had2xx)continue;
        if(!priorResponses.length)continue;
       }
       conflict=true;
@@ -2009,11 +2011,11 @@ function validateSipSequence(side){
   const leg=legKey(m); /* Keep sequence state isolated per observed network leg; a combined pcap may contain both B2BUA sides. */
   const branchKey=branch?JSON.stringify([leg,callId,branch]):'';
   if(requestMethod&&cseq&&cseq.num<=maxCseq){
-   const txIdentity=JSON.stringify([leg,callId,branch||'(no-branch)',cseq.num,cseq.method,fromTag,toTag,requestMethod]);
+   const txIdentity=JSON.stringify([leg,m.src||'',callId,branch||'(no-branch)',cseq.num,cseq.method,fromTag,toTag,requestMethod]);
    const retransmission=seenRequests.has(txIdentity);
    if(!retransmission){
     seenRequests.add(txIdentity);
-    const rec={num:cseq.num,method:cseq.method,requestMethod,branch,fromTag,toTag,no};
+    const rec={num:cseq.num,method:cseq.method,requestMethod,branch,fromTag,toTag,no,src:m.src||'',dst:m.dst||''};
     if(branchKey){
      const list=requestByBranch.get(branchKey)||[];
      list.push(rec);requestByBranch.set(branchKey,list);
@@ -2032,7 +2034,7 @@ function validateSipSequence(side){
   }
   if(status!==null&&cseq&&cseq.num<=maxCseq){
    if(branchKey){
-    const candidates=requestByBranch.get(branchKey)||[];
+    const candidates=(requestByBranch.get(branchKey)||[]).filter(q=>!(q.src&&q.dst&&m.src&&m.dst)||(q.src===m.dst&&q.dst===m.src));
     if(candidates.length){
      const match=candidates.find(q=>q.num===cseq.num&&q.method===cseq.method);
      if(!match){
@@ -2044,9 +2046,10 @@ function validateSipSequence(side){
       if(!prev||match.num>prev.num)lastDialogCseq.set(dlg,{num:match.num,method:'INVITE',no:match.no});
      }
     }else{
-     const same=requestsByCseq.get(JSON.stringify([leg,callId,cseq.num,cseq.method]))||[];
+     const same=(requestsByCseq.get(JSON.stringify([leg,callId,cseq.num,cseq.method]))||[]).filter(q=>!(q.src&&q.dst&&m.src&&m.dst)||(q.src===m.dst&&q.dst===m.src));
      if(same.length){
-      add('warning','response-branch-mismatch','Response branch did not match the observed request','A request with the same Call-ID and CSeq was seen, but not on this response Via branch. A proxy leg or incomplete capture may explain this.',no,same[same.length-1].no,'RFC 3261 §17.2.3');
+      const exactFlow=!!(m.src&&m.dst&&same.length===1&&same[0].src===m.dst&&same[0].dst===m.src);
+      add(exactFlow?'error':'warning','response-branch-mismatch','Response branch did not match the observed request',exactFlow?'The response arrived on the reverse network flow with the same Call-ID and CSeq as one uniquely observed request, but its top Via branch differs.':'A request with the same Call-ID and CSeq was seen, but not on this response Via branch. The capture may be incomplete or ambiguous.',no,same[same.length-1].no,'RFC 3261 §17.2.3');
      }else{
       add('info','response-request-unobserved','Response transaction could not be verified','No matching request is present earlier in the selected trace. This is inconclusive, not proof of a malformed response.',no,null,'RFC 3261 §8.2.6.2');
      }
